@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>حجز الحنة والحرقوس</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      padding: 20px;
+      background: #fff8f0;
+    }
+    h1, h2 {
+      color: #5C6AC4;
+    }
+    .booking, .store {
+      margin-bottom: 40px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input, select, button {
+      padding: 8px;
+      width: 100%;
+      max-width: 300px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #5C6AC4;
+      color: white;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+      width: auto;
+    }
+    .product {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 5px #ccc;
+      padding: 10px;
+    }
+    .product img {
+      max-width: 150px;
+      border-radius: 10px;
+      margin-left: 15px;
+    }
+    .product-info {
+      flex: 1;
+    }
+    .price {
+      font-weight: bold;
+      color: #E91E63;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>موقع حجز الحنة والحرقوس</h1>
+
+  <section class="booking">
+    <h2>احجز موعدك</h2>
+    <form id="bookingForm">
+      <label for="name">الاسم:</label>
+      <input type="text" id="name" name="name" placeholder="أدخل اسمك" required />
+
+      <label for="service">اختر الخدمة:</label>
+      <select id="service" name="service" required>
+        <option value="">-- اختر الخدمة --</option>
+        <option value="حنة">حنة</option>
+        <option value="حرقوس">حرقوس</option>
+      </select>
+
+      <label for="date">التاريخ:</label>
+      <input type="date" id="date" name="date" required />
+
+      <label for="time">الوقت:</label>
+      <input type="time" id="time" name="time" required />
+
+      <button type="submit">احجز الآن</button>
+    </form>
+    <p id="bookingMsg" style="color: green; margin-top: 10px;"></p>
+  </section>
+
+  <section class="store">
+    <h2>متجر النقش</h2>
+
+    <div class="product">
+      <img src="https://i.postimg.cc/13Ms7jCF/images.jpg" alt="نقشة حنة 1" />
+      <div class="product-info">
+        <h3>نقشة حنة كلاسيكية</h3>
+        <p>نقشة حنة جميلة وأنيقة تناسب جميع المناسبات.</p>
+        <p class="price">السعر: 100دينار </p>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://i.postimg.cc/Fzb2dYw8/images-(1).jpg" alt="نقشة حرقوس 1" />
+      <div class="product-info">
+        <h3>نقشة حرقوس فنية</h3>
+        <p>تصميم حرقوس مميز يناسب الأعراس والمهرجانات.</p>
+        <p class="price">السعر: 120 دينار</p>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://i.postimg.cc/J4qfRBNk/images-(2).jpg" alt="نقشة حنة 2" />
+      <div class="product-info">
+        <h3>نقشة حنة مودرن</h3>
+        <p>تصميم حديث يتميز بالتفاصيل الدقيقة.</p>
+        <p class="price">150 دينار</p>
+      </div>
+    </div>
+
+  </section>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = this.name.value;
+      const service = this.service.value;
+      const date = this.date.value;
+      const time = this.time.value;
+
+      if (!name || !service || !date || !time) {
+        alert('يرجى ملء جميع الحقول');
+        return;
+      }
+
+      document.getElementById('bookingMsg').textContent = 
+        `تم حجز خدمة ${service} باسم ${name} بتاريخ ${date} في الساعة ${time}. شكراً لك!`;
+
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
